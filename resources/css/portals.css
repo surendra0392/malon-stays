@@ -1,0 +1,663 @@
+/* ==========================================================================
+   MALONSTAYS AUTHENTICATED PORTALS THEME ARCHITECTURE
+   Unified Dark Mode / Light Mode tokens & typography for:
+   1. Customer Portal (.malon-customer)
+   2. Owner/Partner Portal (.malon-owner)
+   3. Admin Portal (.malon-admin, .malon-admin-theme)
+   Public marketing and auth layouts are strictly isolated.
+   ========================================================================== */
+
+.malon-portal,
+.malon-customer,
+.malon-owner,
+.malon-admin,
+.malon-admin-theme {
+    font-family: var(--font-body);
+    color: var(--foreground);
+}
+
+/* Unified Dark Mode Surface, Ink, Border & Input Adaptation across Portals, Public & Auth */
+.dark .malon-public .text-brand-ink,
+.dark .malon-auth .text-brand-ink,
+.dark .malon-customer .text-brand-ink,
+.dark .malon-owner .text-brand-ink,
+.dark .malon-admin .text-brand-ink,
+.dark .malon-admin-theme .text-brand-ink {
+    color: var(--foreground);
+}
+
+.dark .malon-public .text-brand-ink-muted,
+.dark .malon-auth .text-brand-ink-muted,
+.dark .malon-public .text-brand-ink-subtle,
+.dark .malon-auth .text-brand-ink-subtle,
+.dark .malon-customer .text-brand-ink-muted,
+.dark .malon-customer .text-brand-ink-subtle,
+.dark .malon-owner .text-brand-ink-muted,
+.dark .malon-owner .text-brand-ink-subtle,
+.dark .malon-admin .text-brand-ink-muted,
+.dark .malon-admin-theme .text-brand-ink-muted {
+    color: var(--muted-foreground);
+}
+
+/* Headings font family */
+.malon-portal h1,
+.malon-portal h2,
+.malon-portal h3,
+.malon-portal h4,
+.malon-portal nav,
+.malon-portal label,
+.malon-portal button,
+.malon-portal [data-slot='card-title'],
+.malon-portal .font-heading,
+.malon-customer h1,
+.malon-customer h2,
+.malon-customer h3,
+.malon-customer h4,
+.malon-customer h5,
+.malon-customer h6,
+.malon-owner h1,
+.malon-owner h2,
+.malon-owner h3,
+.malon-owner h4,
+.malon-owner h5,
+.malon-owner h6,
+.malon-admin h1,
+.malon-admin h2,
+.malon-admin h3,
+.malon-admin h4,
+.malon-admin h5,
+.malon-admin h6,
+.malon-admin-theme h1,
+.malon-admin-theme h2,
+.malon-admin-theme h3,
+.malon-admin-theme h4,
+.malon-admin-theme h5,
+.malon-admin-theme h6,
+.malon-customer [data-slot='card-title'],
+.malon-owner [data-slot='card-title'],
+.malon-admin [data-slot='card-title'],
+.malon-admin-theme [data-slot='card-title'],
+.malon-customer [data-slot='dialog-title'],
+.malon-owner [data-slot='dialog-title'],
+.malon-admin [data-slot='dialog-title'],
+.malon-admin-theme [data-slot='dialog-title'] {
+    font-family: var(--font-heading);
+}
+
+/* ==========================================================================
+   ADMIN PORTAL THEME OVERRIDES
+   ========================================================================== */
+.malon-admin-theme,
+.malon-admin-theme [data-sidebar='sidebar'] {
+    --sidebar: #2e2a26;
+    --sidebar-foreground: #f9f6f1;
+    --sidebar-primary: #e6d8c9;
+    --sidebar-primary-foreground: #2e2a26;
+    --sidebar-accent: rgba(249, 246, 241, 0.12);
+    --sidebar-accent-foreground: #f9f6f1;
+    --sidebar-border: rgba(249, 246, 241, 0.14);
+    --sidebar-ring: #e6d8c9;
+    --color-sidebar: #2e2a26;
+    --color-sidebar-foreground: #f9f6f1;
+    --color-sidebar-primary: #e6d8c9;
+    --color-sidebar-primary-foreground: #2e2a26;
+    --color-sidebar-accent: rgba(249, 246, 241, 0.12);
+    --color-sidebar-accent-foreground: #f9f6f1;
+    --color-sidebar-border: rgba(249, 246, 241, 0.14);
+    --color-sidebar-ring: #e6d8c9;
+}
+
+.dark .malon-admin-theme,
+.dark .malon-admin-theme [data-sidebar='sidebar'] {
+    --sidebar: #24201d;
+    --sidebar-foreground: #f9f6f1;
+    --sidebar-primary: #e6d8c9;
+    --sidebar-primary-foreground: #2e2a26;
+    --sidebar-accent: rgba(249, 246, 241, 0.08);
+    --sidebar-accent-foreground: #f9f6f1;
+    --sidebar-border: #4a433c;
+    --sidebar-ring: #e6d8c9;
+    --color-sidebar: #24201d;
+    --color-sidebar-foreground: #f9f6f1;
+    --color-sidebar-primary: #e6d8c9;
+    --color-sidebar-primary-foreground: #2e2a26;
+    --color-sidebar-accent: rgba(249, 246, 241, 0.08);
+    --color-sidebar-accent-foreground: #f9f6f1;
+    --color-sidebar-border: #4a433c;
+    --color-sidebar-ring: #e6d8c9;
+}
+
+.malon-admin-theme [data-sidebar='menu-button'][data-active='true'] {
+    background-color: rgba(122, 129, 102, 0.24);
+    color: #f9f6f1;
+    box-shadow: inset 3px 0 0 #e6d8c9;
+}
+
+.malon-admin-theme [data-sidebar='menu-button'][data-active='true'] svg {
+    color: #e6d8c9;
+}
+
+/* ==========================================================================
+   DARK MODE PORTAL ELEVATION & CONTRAST
+   Ensures cards, panels, inputs, tables, and typography have crisp contrast
+   ========================================================================== */
+
+/* Typography contrast in Dark Mode */
+/* Surfaces, White Cards, Warm Ivory & Sand Sections in Dark Mode */
+.dark .malon-public .bg-white:not(.malon-preview-light),
+.dark .malon-auth .bg-white:not(.malon-preview-light),
+.dark .malon-public .bg-malon-ivory:not(.malon-preview-light),
+.dark .malon-auth .bg-malon-ivory:not(.malon-preview-light),
+.dark .malon-public .bg-brand-canvas:not(.malon-preview-light),
+.dark .malon-auth .bg-brand-canvas:not(.malon-preview-light),
+.dark .malon-customer .bg-white:not(.malon-preview-light),
+.dark .malon-owner .bg-white:not(.malon-preview-light),
+.dark .malon-admin .bg-white:not(.malon-preview-light),
+.dark .malon-admin-theme .bg-white:not(.malon-preview-light) {
+    background-color: var(--card);
+}
+
+.dark .malon-public .bg-brand-canvas\/85,
+.dark .malon-public .bg-brand-canvas\/95,
+.dark .malon-public .bg-brand-canvas\/90,
+.dark .malon-auth .bg-brand-canvas\/85,
+.dark .malon-auth .bg-brand-canvas\/70,
+.dark .malon-auth .bg-white\/95 {
+    background-color: rgba(46, 42, 38, 0.94);
+}
+
+.dark .malon-public .border-brand-surface,
+.dark .malon-public .border-brand-surface\/80,
+.dark .malon-public .border-brand-surface\/75,
+.dark .malon-auth .border-brand-surface,
+.dark .malon-auth .border-brand-surface\/80,
+.dark .malon-auth .border-brand-surface\/75,
+.dark .malon-auth .border-brand-surface\/90 {
+    border-color: var(--border);
+}
+
+.dark .malon-public .bg-brand-ink\/92,
+.dark .malon-auth .bg-brand-ink {
+    background-color: var(--malon-charcoal-deep);
+}
+
+.dark
+    .malon-public
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark .malon-public select,
+.dark .malon-public textarea,
+.dark
+    .malon-auth
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark .malon-auth select,
+.dark .malon-auth textarea {
+    background-color: var(--surface-elevated);
+    border-color: var(--border);
+    color: var(--foreground);
+}
+
+.dark .malon-customer .text-brand-ink,
+.dark .malon-owner .text-brand-ink,
+.dark .malon-admin .text-brand-ink,
+.dark .malon-admin-theme .text-brand-ink {
+    color: var(--foreground);
+}
+
+.dark .malon-customer .text-brand-ink-muted,
+.dark .malon-customer .text-brand-ink-subtle,
+.dark .malon-owner .text-brand-ink-muted,
+.dark .malon-owner .text-brand-ink-subtle,
+.dark .malon-admin .text-brand-ink-muted,
+.dark .malon-admin-theme .text-brand-ink-muted {
+    color: var(--muted-foreground);
+}
+/* Headings in Dark Mode */
+.dark .malon-public h1,
+.dark .malon-public h2,
+.dark .malon-public h3,
+.dark .malon-public h4,
+.dark .malon-auth h1,
+.dark .malon-auth h2,
+.dark .malon-auth h3,
+.dark .malon-auth h4,
+.dark .malon-customer h1,
+.dark .malon-customer h2,
+.dark .malon-customer h3,
+.dark .malon-customer h4,
+.dark .malon-customer h5,
+.dark .malon-customer h6,
+.dark .malon-owner h1,
+.dark .malon-owner h2,
+.dark .malon-owner h3,
+.dark .malon-owner h4,
+.dark .malon-owner h5,
+.dark .malon-owner h6,
+.dark .malon-admin h1,
+.dark .malon-admin h2,
+.dark .malon-admin h3,
+.dark .malon-admin h4,
+.dark .malon-admin h5,
+.dark .malon-admin h6,
+.dark .malon-admin-theme h1,
+.dark .malon-admin-theme h2,
+.dark .malon-admin-theme h3,
+.dark .malon-admin-theme h4,
+.dark .malon-admin-theme h5,
+.dark .malon-admin-theme h6 {
+    color: var(--foreground);
+}
+
+/* Card and surface elevation in Dark Mode */
+.dark .malon-customer .bg-white:not(.malon-preview-light),
+.dark .malon-owner .bg-white:not(.malon-preview-light),
+.dark .malon-admin .bg-white:not(.malon-preview-light),
+.dark .malon-admin-theme .bg-white:not(.malon-preview-light) {
+    background-color: var(--card);
+}
+
+.dark .malon-admin-theme .malon-preview-light,
+.dark .malon-admin .malon-preview-light {
+    background-color: #ffffff;
+    color: #2e2a26;
+}
+
+.dark .malon-customer .bg-white\/95,
+.dark .malon-owner .bg-white\/95,
+.dark .malon-admin .bg-white\/95,
+.dark .malon-admin-theme .bg-white\/95 {
+    background-color: rgba(56, 51, 46, 0.95);
+}
+
+.dark .malon-customer .bg-white\/90,
+.dark .malon-owner .bg-white\/90,
+.dark .malon-admin .bg-white\/90,
+.dark .malon-admin-theme .bg-white\/90 {
+    background-color: rgba(56, 51, 46, 0.9);
+}
+
+.dark .malon-customer .bg-white\/80,
+.dark .malon-owner .bg-white\/80,
+.dark .malon-admin .bg-white\/80,
+.dark .malon-admin-theme .bg-white\/80,
+.dark .malon-customer .bg-white\/70,
+.dark .malon-owner .bg-white\/70,
+.dark .malon-admin .bg-white\/70,
+.dark .malon-admin-theme .bg-white\/70 {
+    background-color: rgba(56, 51, 46, 0.8);
+}
+
+/* Cream tint surfaces in Dark Mode */
+.dark .malon-customer .bg-brand-canvas,
+.dark .malon-owner .bg-brand-canvas,
+.dark .malon-admin .bg-brand-canvas,
+.dark .malon-admin-theme .bg-brand-canvas {
+    background-color: var(--muted);
+}
+
+.dark .malon-customer .bg-brand-canvas\/30,
+.dark .malon-customer .bg-brand-canvas\/40,
+.dark .malon-customer .bg-brand-canvas\/50,
+.dark .malon-customer .bg-brand-canvas\/55,
+.dark .malon-owner .bg-brand-canvas\/30,
+.dark .malon-owner .bg-brand-canvas\/40,
+.dark .malon-owner .bg-brand-canvas\/50,
+.dark .malon-owner .bg-brand-canvas\/55,
+.dark .malon-admin .bg-brand-canvas\/40,
+.dark .malon-admin-theme .bg-brand-canvas\/40,
+.dark .malon-customer .bg-brand-canvas\/60,
+.dark .malon-customer .bg-brand-canvas\/65,
+.dark .malon-owner .bg-brand-canvas\/60,
+.dark .malon-owner .bg-brand-canvas\/65,
+.dark .malon-admin .bg-brand-canvas\/60,
+.dark .malon-admin-theme .bg-brand-canvas\/60,
+.dark .malon-customer .bg-brand-canvas\/70,
+.dark .malon-owner .bg-brand-canvas\/70,
+.dark .malon-admin .bg-brand-canvas\/70,
+.dark .malon-admin-theme .bg-brand-canvas\/70,
+.dark .malon-customer .bg-brand-canvas\/80,
+.dark .malon-customer .bg-brand-canvas\/90,
+.dark .malon-owner .bg-brand-canvas\/80,
+.dark .malon-owner .bg-brand-canvas\/90,
+.dark .malon-admin .bg-brand-canvas\/80,
+.dark .malon-admin-theme .bg-brand-canvas\/80 {
+    background-color: rgba(249, 246, 241, 0.06);
+}
+
+/* Border adaptation in Dark Mode */
+.dark .malon-customer .border-brand-surface,
+.dark .malon-owner .border-brand-surface,
+.dark .malon-admin .border-brand-surface,
+.dark .malon-admin-theme .border-brand-surface,
+.dark .malon-customer .border-brand-surface\/80,
+.dark .malon-owner .border-brand-surface\/80,
+.dark .malon-admin .border-brand-surface\/80,
+.dark .malon-admin-theme .border-brand-surface\/80,
+.dark .malon-customer .border-brand-surface\/60,
+.dark .malon-owner .border-brand-surface\/60,
+.dark .malon-admin .border-brand-surface\/60,
+.dark .malon-admin-theme .border-brand-surface\/60,
+.dark .malon-customer .border-brand-control-border,
+.dark .malon-owner .border-brand-control-border,
+.dark .malon-admin .border-brand-control-border,
+.dark .malon-admin-theme .border-brand-control-border {
+    border-color: var(--border);
+}
+
+/* Customer portal Dark Mode card, symbol fallback & badge fidelity */
+.dark .malon-customer .malon-fallback-icon-light {
+    display: none;
+}
+
+.dark .malon-customer .malon-fallback-icon-dark {
+    display: block;
+}
+
+.dark .malon-customer .bg-brand-surface\/30,
+.dark .malon-customer .bg-brand-surface\/45 {
+    background-color: rgba(249, 246, 241, 0.06);
+}
+
+.dark .malon-customer .bg-brand-canvas\/90 {
+    background-color: rgba(56, 51, 46, 0.92);
+}
+
+.dark .malon-customer .bg-brand-ink\/92 {
+    background-color: rgba(46, 42, 38, 0.94);
+    border-color: var(--border);
+}
+
+.dark .malon-customer .text-brand-ink\/60 {
+    color: var(--muted-foreground);
+}
+
+.dark .malon-customer .text-brand-ink\/80 {
+    color: var(--foreground);
+}
+
+.dark .malon-customer .malon-gender-badge-female {
+    border-color: rgba(244, 114, 182, 0.35);
+    background-color: rgba(244, 114, 182, 0.14);
+    color: #f9a8d4;
+}
+
+.dark .malon-customer .malon-gender-badge-female svg {
+    color: #f472b6;
+}
+
+.dark .malon-customer .malon-gender-badge-male {
+    border-color: rgba(56, 189, 248, 0.35);
+    background-color: rgba(56, 189, 248, 0.14);
+    color: #7dd3fc;
+}
+
+.dark .malon-customer .malon-gender-badge-male svg {
+    color: #38bdf8;
+}
+
+.dark .malon-customer .malon-gender-badge-both {
+    border-color: rgba(122, 129, 102, 0.45);
+    background-color: rgba(122, 129, 102, 0.18);
+    color: #e6d8c9;
+}
+
+.dark .malon-customer .malon-gender-badge-both svg {
+    color: #e6d8c9;
+}
+
+/* Neutral palette dark adaptation for portal surfaces and text */
+.dark .malon-owner .text-neutral-900,
+.dark .malon-owner .text-neutral-800,
+.dark .malon-owner .text-neutral-700,
+.dark .malon-admin .text-neutral-900,
+.dark .malon-admin-theme .text-neutral-900,
+.dark .malon-admin .text-neutral-800,
+.dark .malon-admin-theme .text-neutral-800,
+.dark .malon-admin .text-neutral-700,
+.dark .malon-admin-theme .text-neutral-700,
+.dark .malon-admin .text-slate-900,
+.dark .malon-admin .text-slate-800,
+.dark .malon-admin .text-slate-700,
+.dark .malon-admin .text-gray-900,
+.dark .malon-admin .text-gray-800,
+.dark .malon-admin .text-gray-700 {
+    color: var(--foreground);
+}
+
+.dark .malon-owner .text-neutral-600,
+.dark .malon-owner .text-neutral-500,
+.dark .malon-admin .text-neutral-600,
+.dark .malon-admin-theme .text-neutral-600,
+.dark .malon-admin .text-neutral-500,
+.dark .malon-admin-theme .text-neutral-500,
+.dark .malon-admin .text-slate-600,
+.dark .malon-admin .text-slate-500,
+.dark .malon-admin .text-gray-600,
+.dark .malon-admin .text-gray-500 {
+    color: var(--muted-foreground);
+}
+
+.dark .malon-owner .bg-neutral-50,
+.dark .malon-owner .bg-neutral-100,
+.dark .malon-admin .bg-neutral-50,
+.dark .malon-admin-theme .bg-neutral-50,
+.dark .malon-admin .bg-neutral-100,
+.dark .malon-admin-theme .bg-neutral-100,
+.dark .malon-admin .bg-slate-50,
+.dark .malon-admin .bg-slate-100,
+.dark .malon-admin .bg-gray-50,
+.dark .malon-admin .bg-gray-100 {
+    background-color: var(--muted);
+}
+
+.dark .malon-owner .border-neutral-200,
+.dark .malon-admin .border-neutral-200,
+.dark .malon-admin-theme .border-neutral-200,
+.dark .malon-admin .border-slate-200,
+.dark .malon-admin .border-gray-200 {
+    border-color: var(--border);
+}
+
+/* Form input, select, textarea surfaces in Dark Mode */
+.dark
+    .malon-customer
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark
+    .malon-owner
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark
+    .malon-admin
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark
+    .malon-admin-theme
+    input:not([type='checkbox']):not([type='radio']):not([type='submit']):not(
+        [type='button']
+    ),
+.dark .malon-customer select,
+.dark .malon-owner select,
+.dark .malon-admin select,
+.dark .malon-admin-theme select,
+.dark .malon-customer textarea,
+.dark .malon-owner textarea,
+.dark .malon-admin textarea,
+.dark .malon-admin-theme textarea {
+    background-color: var(--card);
+    border-color: var(--border);
+    color: var(--foreground);
+}
+
+/* Tables in Dark Mode */
+.dark .malon-customer table,
+.dark .malon-owner table,
+.dark .malon-admin table,
+.dark .malon-admin-theme table {
+    border-color: var(--border);
+}
+
+.dark .malon-customer th,
+.dark .malon-owner th,
+.dark .malon-admin th,
+.dark .malon-admin-theme th {
+    background-color: rgba(249, 246, 241, 0.05);
+    color: var(--foreground);
+    border-color: var(--border);
+}
+
+.dark .malon-customer td,
+.dark .malon-owner td,
+.dark .malon-admin td,
+.dark .malon-admin-theme td {
+    border-color: var(--border);
+    color: var(--foreground);
+}
+
+.dark .malon-customer tr:hover td,
+.dark .malon-owner tr:hover td,
+.dark .malon-admin tr:hover td,
+.dark .malon-admin-theme tr:hover td {
+    background-color: rgba(249, 246, 241, 0.03);
+}
+
+/* Contrast Preservation for Sand/Taupe Avatar Fallbacks */
+.dark .malon-customer [class*='bg-brand-warm'] .text-brand-ink,
+.dark .malon-owner [class*='bg-brand-warm'] .text-brand-ink,
+.dark .malon-admin [class*='bg-brand-warm'] .text-brand-ink,
+.dark .malon-admin-theme [class*='bg-brand-warm'] .text-brand-ink,
+.dark [data-slot='avatar-fallback'].bg-brand-warm\/65 {
+    color: #2e2a26 !important;
+}
+
+/* ==========================================================================
+   TABLE RESPONSIVE CONTAINERS & MEDIA QUERIES
+   ========================================================================== */
+
+.malon-table-region {
+    container-type: inline-size;
+    overflow: auto;
+    max-inline-size: 100%;
+}
+
+.malon-table-region table {
+    width: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+}
+
+.malon-table-region thead {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+}
+
+html > body[data-scroll-locked] {
+    margin-right: 0 !important;
+    padding-right: 0 !important;
+    overflow: visible !important;
+}
+
+html > body[data-scroll-locked][data-malon-select-open] {
+    overflow: visible !important;
+}
+
+@container (width < 600px) {
+    .malon-table-region.malon-table-responsive table,
+    .malon-table-region.malon-table-responsive thead,
+    .malon-table-region.malon-table-responsive tbody,
+    .malon-table-region.malon-table-responsive tr,
+    .malon-table-region.malon-table-responsive th,
+    .malon-table-region.malon-table-responsive td {
+        display: block;
+    }
+
+    .malon-table-region.malon-table-responsive thead {
+        display: none;
+    }
+
+    .malon-table-region.malon-table-responsive tbody tr {
+        margin-block-end: 0.75rem;
+        border: 1px solid var(--border);
+        border-radius: var(--radius-md);
+        background-color: var(--card);
+        padding: 0.5rem 0.75rem;
+    }
+
+    .malon-table-region.malon-table-responsive tbody th,
+    .malon-table-region.malon-table-responsive tbody td {
+        border: 0;
+        padding: 0.375rem 0;
+        text-align: start;
+    }
+
+    .malon-table-region.malon-table-responsive tbody th[data-label]::before,
+    .malon-table-region.malon-table-responsive tbody td[data-label]::before {
+        content: attr(data-label) ': ';
+        font-family: var(--font-heading);
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted-foreground);
+    }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+
+    .malon-faq-item::details-content {
+        transition:
+            block-size 0.28s ease-in-out,
+            content-visibility 0.28s ease-in-out;
+        transition-behavior: allow-discrete;
+    }
+
+    .malon-faq-chevron {
+        transition: rotate 0.2s ease-out;
+    }
+}
+
+.malon-anchor-target {
+    scroll-margin-top: 5.5rem;
+}
+
+.malon-faq-summary {
+    list-style: none;
+}
+
+.malon-faq-summary::-webkit-details-marker {
+    display: none;
+}
+
+.malon-faq-item::details-content {
+    interpolate-size: allow-keywords;
+    overflow: clip;
+    contain: layout;
+}
+
+.malon-faq-item:not([open])::details-content {
+    block-size: 0;
+}
+
+.malon-faq-chevron {
+    rotate: -90deg;
+}
+
+.malon-faq-item[open] > .malon-faq-summary .malon-faq-chevron {
+    rotate: 0deg;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+    }
+}

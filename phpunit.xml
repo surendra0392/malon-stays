@@ -1,0 +1,63 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+         xsi:noNamespaceSchemaLocation="vendor/phpunit/phpunit/phpunit.xsd"
+         bootstrap="vendor/autoload.php"
+         colors="true"
+>
+    <testsuites>
+        <testsuite name="Unit">
+            <directory>tests/Unit</directory>
+        </testsuite>
+        <testsuite name="Feature">
+            <directory>tests/Feature</directory>
+        </testsuite>
+    </testsuites>
+    <source>
+        <include>
+            <directory>app</directory>
+        </include>
+    </source>
+    <php>
+        <env name="APP_ENV" value="testing" force="true"/>
+        <env name="INERTIA_SSR_ENABLED" value="false" force="true"/>
+        <env name="MALON_OTP_ENABLED" value="false" force="true"/>
+        <env name="MALON_OTP_PROVIDER" value="disabled" force="true"/>
+        <env name="MALON_OTP_TEST_MODE" value="false" force="true"/>
+        <env name="APP_KEY" value="base64:AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=" force="true"/>
+        <env name="APP_MAINTENANCE_DRIVER" value="file"/>
+        <env name="BCRYPT_ROUNDS" value="4"/>
+        <env name="BROADCAST_CONNECTION" value="null"/>
+        <env name="CACHE_STORE" value="array"/>
+        <env name="DB_CONNECTION" value="sqlite" force="true"/>
+        <env name="DB_DATABASE" value=":memory:" force="true"/>
+        <env name="DB_URL" value="" force="true"/>
+        <env name="MAIL_MAILER" value="array"/>
+        <env name="MAIL_FROM_ADDRESS" value="no-reply@malonstays.com" force="true"/>
+        <env name="MAIL_FROM_NAME" value="MalonStays" force="true"/>
+        <env name="MALON_PUSH_NOTIFICATIONS_ENABLED" value="true" force="true"/>
+        <env name="QUEUE_CONNECTION" value="sync"/>
+        <env name="SESSION_DRIVER" value="array"/>
+        <env name="PULSE_ENABLED" value="false"/>
+        <env name="TELESCOPE_ENABLED" value="false"/>
+        <env name="NIGHTWATCH_ENABLED" value="false"/>
+        <env name="MALON_PAYMENT_GATEWAY" value="cashfree" force="true"/>
+        <env name="CASHFREE_ENABLED" value="false" force="true"/>
+        <env name="CASHFREE_MODE" value="sandbox" force="true"/>
+        <env name="CASHFREE_LIVE_ENABLED" value="false" force="true"/>
+        <env name="CASHFREE_CLIENT_ID" value="" force="true"/>
+        <env name="CASHFREE_CLIENT_SECRET" value="" force="true"/>
+        <env name="CASHFREE_API_VERSION" value="2026-01-01" force="true"/>
+        <env name="CASHFREE_EASY_SPLIT_ENABLED" value="false" force="true"/>
+        <env name="RAZORPAY_KEY_ID" value="" force="true"/>
+        <env name="RAZORPAY_KEY_SECRET" value="" force="true"/>
+        <env name="RAZORPAY_WEBHOOK_SECRET" value="" force="true"/>
+        <env name="RAZORPAY_MODE" value="decommissioned" force="true"/>
+        <env name="MALON_PAYMENTS_LIVE_ENABLED" value="false" force="true"/>
+        <env name="MALON_PARTNER_SETTLEMENTS_ENABLED" value="false" force="true"/>
+        <env name="MALON_LEGACY_ROUTE_ENABLED" value="false" force="true"/>
+        <env name="CUSTOMER_KYC_ENABLED" value="false" force="true"/>
+        <env name="CUSTOMER_KYC_REQUIRED_FOR_BOOKING" value="false" force="true"/>
+        <env name="CUSTOMER_KYC_PROVIDER" value="disabled" force="true"/>
+        <env name="CUSTOMER_KYC_TEST_MODE" value="false" force="true"/>
+    </php>
+</phpunit>

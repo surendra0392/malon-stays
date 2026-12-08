@@ -1,0 +1,43 @@
+{
+    "cli": {
+        "version": ">= 14.0.0"
+    },
+    "build": {
+        "development": {
+            "developmentClient": true,
+            "distribution": "internal",
+            "env": {
+                "EXPO_PUBLIC_API_URL": "http://10.0.2.2:8000/api/v1",
+                "EXPO_PUBLIC_ENVIRONMENT": "development"
+            }
+        },
+        "preview": {
+            "distribution": "internal",
+            "channel": "preview",
+            "android": {
+                "buildType": "apk"
+            },
+            "env": {
+                "EXPO_PUBLIC_API_URL": "https://staging.malonstays.com/api/v1",
+                "EXPO_PUBLIC_ENVIRONMENT": "preview"
+            }
+        },
+        "production": {
+            "distribution": "store",
+            "channel": "production",
+            "autoIncrement": true,
+            "env": {
+                "EXPO_PUBLIC_API_URL": "https://malonstays.com/api/v1",
+                "EXPO_PUBLIC_ENVIRONMENT": "production"
+            }
+        }
+    },
+    "submit": {
+        "production": {
+            "android": {
+                "track": "internal"
+            },
+            "ios": {}
+        }
+    }
+}

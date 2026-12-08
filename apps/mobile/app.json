@@ -1,0 +1,152 @@
+{
+    "expo": {
+        "name": "MalonStays",
+        "slug": "malonstays",
+        "version": "1.0.0",
+        "orientation": "portrait",
+        "icon": "./assets/icon.png",
+        "scheme": "malonstays",
+        "userInterfaceStyle": "light",
+        "splash": {
+            "image": "./assets/splash-icon.png",
+            "resizeMode": "contain",
+            "backgroundColor": "#F9F6F1",
+            "dark": {
+                "image": "./assets/splash-icon-dark.png",
+                "resizeMode": "contain",
+                "backgroundColor": "#2E2A26"
+            }
+        },
+        "ios": {
+            "supportsTablet": false,
+            "bundleIdentifier": "com.malonstays.app.dev",
+            "buildNumber": "3",
+            "associatedDomains": [
+                "applinks:malonstays.com",
+                "applinks:www.malonstays.com",
+                "applinks:malonstays.in",
+                "applinks:www.malonstays.in"
+            ],
+            "infoPlist": {
+                "ITSAppUsesNonExemptEncryption": false,
+                "NSCameraUsageDescription": "MalonStays requires camera access so accommodation partners and guests can capture property photographs, verification documents, and support case evidence.",
+                "NSPhotoLibraryUsageDescription": "MalonStays requires photo library access so you can upload property gallery photographs, verification documents, and support case attachments."
+            }
+        },
+        "android": {
+            "adaptiveIcon": {
+                "foregroundImage": "./assets/adaptive-icon.png",
+                "monochromeImage": "./assets/adaptive-icon-monochrome.png",
+                "backgroundColor": "#F9F6F1"
+            },
+            "package": "com.malonstays.app.dev",
+            "permissions": ["RECEIVE_BOOT_COMPLETED", "POST_NOTIFICATIONS"],
+            "intentFilters": [
+                {
+                    "action": "VIEW",
+                    "autoVerify": true,
+                    "data": [
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/properties"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/reservations"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/owner"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/customer"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/identity-verification"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/help"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/legal"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/r"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/my-support"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/support-tickets"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/rewards"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.com",
+                            "pathPrefix": "/settings"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.in",
+                            "pathPrefix": "/properties"
+                        },
+                        {
+                            "scheme": "https",
+                            "host": "malonstays.in",
+                            "pathPrefix": "/reservations"
+                        }
+                    ],
+                    "category": ["BROWSABLE", "DEFAULT"]
+                }
+            ],
+            "versionCode": 3
+        },
+        "web": {
+            "favicon": "./assets/favicon.png"
+        },
+        "plugins": [
+            "expo-router",
+            "expo-secure-store",
+            [
+                "expo-notifications",
+                {
+                    "icon": "./assets/notification-icon.png",
+                    "color": "#7A8166"
+                }
+            ],
+            [
+                "expo-image-picker",
+                {
+                    "photosPermission": "MalonStays requires photo library access so you can upload property gallery photographs, verification documents, and support case attachments.",
+                    "cameraPermission": "MalonStays requires camera access so accommodation partners and guests can capture property photographs, verification documents, and support case evidence.",
+                    "microphonePermission": false
+                }
+            ],
+            "./plugins/withCashfreeConfig.cjs"
+        ],
+        "runtimeVersion": {
+            "policy": "appVersion"
+        }
+    }
+}

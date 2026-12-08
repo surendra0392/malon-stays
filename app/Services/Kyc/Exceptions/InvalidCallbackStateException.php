@@ -1,0 +1,9 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Kyc\Exceptions;
+
+use RuntimeException;
+
+class InvalidCallbackStateException extends RuntimeException {}
