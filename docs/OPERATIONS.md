@@ -47,7 +47,7 @@ php artisan view:cache
 php artisan event:cache
 ```
 
-> **Important:** Use `CanonicalReferenceSeeder` (not demo seeders) on staging/production fresh installs so canonical cities, property categories, amenities, platform setting defaults, SEO redirects, and rewards defaults are initialized with **zero demo accounts or sample bookings**. Provision initial SuperAdmin accounts securely via controlled operator onboarding.
+> **Important:** Use `CanonicalReferenceSeeder` (not demo seeders) on live production installs so canonical cities, property categories, amenities, platform setting defaults, SEO redirects, and rewards defaults are initialized with **zero demo accounts or sample bookings**. Provision real administrator accounts securely via `php artisan app:create-admin`. On isolated preview servers where sample properties, CMS content, and `@malon.test` accounts are explicitly desired, run `php artisan malon:seed-demo --allow-demo --force`.
 
 ### Adopting the Consolidated Baseline on an Existing Pre-Baseline Database
 If upgrading a pre-baseline environment (113 historical migrations):

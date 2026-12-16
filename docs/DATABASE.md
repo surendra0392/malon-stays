@@ -86,7 +86,14 @@ php artisan db:seed --class=CanonicalReferenceSeeder --force --no-interaction
 php artisan migrate --seed --no-interaction
 ```
 
-In `local` and `testing` environments only, `DatabaseSeeder` invokes `CanonicalReferenceSeeder` followed by demo seeders (`PromotionalCampaignSeeder`, `AdminSeeder`, `OwnerSeeder`, `CustomerSeeder`, `PropertySeeder`, `ReservationSeeder`, `DemoContentSeeder`). None of these demo seeders run in `staging` or `production`.
+In `local` and `testing` environments only, `DatabaseSeeder` invokes `CanonicalReferenceSeeder` followed by `DemoEcosystemSeeder` (`PromotionalCampaignSeeder`, `AdminSeeder`, `OwnerSeeder`, `CustomerSeeder`, `PropertySeeder`, `ReservationSeeder`, `DemoContentSeeder`). None of these demo seeders run automatically in `staging` or `production`.
+
+### Preview-Server Explicit Demo Opt-In
+On an isolated preview/staging server that runs under `APP_ENV=production` or `APP_ENV=staging` and explicitly requires synthetic demo properties, bookings, campaigns, CMS content, and `@malon.test` demo accounts:
+```bash
+php artisan malon:seed-demo --allow-demo --force
+```
+`malon:seed-demo` fails closed outside `local`/`testing` unless `--allow-demo` is passed (and prompts for confirmation unless `--force` is specified). Remove or rotate `@malon.test` accounts and sample records before opening a live public production environment.
 
 ---
 

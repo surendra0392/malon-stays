@@ -32,8 +32,8 @@ class ReservationSeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->isProduction()) {
-            $this->command?->warn('ReservationSeeder: Skipping demo and test fixture reservation seeding in production.');
+        if (! DemoEcosystemSeeder::isAuthorized()) {
+            $this->command?->warn('ReservationSeeder: Skipping demo and test fixture reservation seeding outside authorized demo scope.');
 
             return;
         }

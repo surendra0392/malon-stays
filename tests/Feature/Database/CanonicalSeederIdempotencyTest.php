@@ -6,7 +6,11 @@ namespace Tests\Feature\Database;
 
 use App\Models\Admin;
 use App\Models\Amenity;
+use App\Models\BlogArticle;
 use App\Models\City;
+use App\Models\ContentFaq;
+use App\Models\ContentPage;
+use App\Models\MarketingBanner;
 use App\Models\Owner;
 use App\Models\PlatformSetting;
 use App\Models\PromotionalCampaign;
@@ -16,8 +20,15 @@ use App\Models\Reservation;
 use App\Models\RewardsSetting;
 use App\Models\SeoRedirect;
 use App\Models\User;
+use Database\Seeders\AdminSeeder;
 use Database\Seeders\CanonicalReferenceSeeder;
+use Database\Seeders\CustomerSeeder;
 use Database\Seeders\DatabaseSeeder;
+use Database\Seeders\DemoContentSeeder;
+use Database\Seeders\DemoEcosystemSeeder;
+use Database\Seeders\OwnerSeeder;
+use Database\Seeders\PropertySeeder;
+use Database\Seeders\ReservationSeeder;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Tests\TestCase;
 
@@ -119,6 +130,13 @@ class CanonicalSeederIdempotencyTest extends TestCase
 
         try {
             $this->artisan('db:seed', ['--class' => DatabaseSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => DemoEcosystemSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => AdminSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => OwnerSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => CustomerSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => PropertySeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => ReservationSeeder::class, '--force' => true])->assertSuccessful();
+            $this->artisan('db:seed', ['--class' => DemoContentSeeder::class, '--force' => true])->assertSuccessful();
 
             $this->assertSame(4, City::query()->count());
             $this->assertSame(3, PropertyCategory::query()->count());
@@ -128,6 +146,62 @@ class CanonicalSeederIdempotencyTest extends TestCase
             $this->assertSame(0, Property::query()->count());
             $this->assertSame(0, Reservation::query()->count());
             $this->assertSame(0, PromotionalCampaign::query()->count());
+            $this->assertSame(0, BlogArticle::query()->count());
+        } finally {
+            $this->app['env'] = $originalEnv;
+        }
+    }
+
+    public function test_malon_seed_demo_command_fails_closed_in_production_without_explicit_opt_in(): void
+    {
+        $originalEnv = $this->app['env'];
+        $this->app['env'] = 'production';
+
+        try {
+            $this->artisan('malon:seed-demo')->assertFailed();
+            $this->artisan('malon:seed-demo', ['--force' => true])->assertFailed();
+            $this->artisan('malon:seed-demo', ['--allow-demo' => true])
+                ->expectsConfirmation(
+                    'Seed canonical reference data AND synthetic demo data (@malon.test accounts, sample listings, bookings, campaigns, CMS content) into [production]?',
+                    'no',
+                )
+                ->assertFailed();
+
+            $this->assertSame(0, Admin::query()->count());
+            $this->assertSame(0, Owner::query()->count());
+            $this->assertSame(0, User::query()->count());
+            $this->assertSame(0, Property::query()->count());
+            $this->assertSame(0, Reservation::query()->count());
+            $this->assertSame(0, PromotionalCampaign::query()->count());
+        } finally {
+            $this->app['env'] = $originalEnv;
+        }
+    }
+
+    public function test_malon_seed_demo_command_seeds_complete_ecosystem_in_production_when_explicitly_opted_in(): void
+    {
+        $originalEnv = $this->app['env'];
+        $this->app['env'] = 'production';
+
+        try {
+            $this->artisan('malon:seed-demo', [
+                '--allow-demo' => true,
+                '--force' => true,
+            ])->assertSuccessful();
+
+            $this->assertFalse(DemoEcosystemSeeder::isAuthorized());
+            $this->assertSame(4, City::query()->count());
+            $this->assertSame(3, PropertyCategory::query()->count());
+            $this->assertGreaterThan(0, Admin::query()->count());
+            $this->assertGreaterThan(0, Owner::query()->count());
+            $this->assertGreaterThan(0, User::query()->count());
+            $this->assertGreaterThan(0, Property::query()->count());
+            $this->assertGreaterThan(0, Reservation::query()->count());
+            $this->assertGreaterThan(0, PromotionalCampaign::query()->count());
+            $this->assertGreaterThan(0, BlogArticle::query()->count());
+            $this->assertGreaterThan(0, ContentFaq::query()->count());
+            $this->assertGreaterThan(0, ContentPage::query()->count());
+            $this->assertGreaterThan(0, MarketingBanner::query()->count());
         } finally {
             $this->app['env'] = $originalEnv;
         }

@@ -40,8 +40,8 @@ class PropertySeeder extends Seeder
      */
     public function run(): void
     {
-        if (app()->isProduction()) {
-            $this->command?->warn('PropertySeeder: Skipping demo and test fixture property seeding in production environment.');
+        if (! DemoEcosystemSeeder::isAuthorized()) {
+            $this->command?->warn('PropertySeeder: Skipping demo and test fixture property seeding outside authorized demo scope.');
 
             return;
         }

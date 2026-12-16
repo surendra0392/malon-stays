@@ -91,6 +91,7 @@ php artisan db:seed --class=CanonicalReferenceSeeder --force
 ```
 
 - For local demo accounts and sample listings (non-production only), you may also run `php artisan db:seed`.
+- On an isolated preview/staging server where you explicitly want synthetic `@malon.test` demo accounts, sample properties, reservations, campaigns, and CMS content, opt in via `php artisan malon:seed-demo --allow-demo --force` (for real production deployments, use `CanonicalReferenceSeeder` and provision administrators securely via `php artisan app:create-admin`).
 - If upgrading an existing pre-baseline database created before the 21-migration baseline consolidation, see [docs/DATABASE.md](docs/DATABASE.md) and run `php artisan malon:database:adopt-baseline` after verifying a full database backup.
 
 ### 3. Generate Wayfinder Routes & Build Web Assets

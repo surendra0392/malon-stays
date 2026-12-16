@@ -18,16 +18,10 @@ class DatabaseSeeder extends Seeder
             CanonicalReferenceSeeder::class,
         ]);
 
-        // 2. Local & testing demonstration ecosystem (never seeded in staging/production)
+        // 2. Local & testing demonstration ecosystem (never seeded automatically in staging/production)
         if (app()->environment(['local', 'testing'])) {
             $this->call([
-                PromotionalCampaignSeeder::class,
-                AdminSeeder::class,
-                OwnerSeeder::class,
-                CustomerSeeder::class,
-                PropertySeeder::class,
-                ReservationSeeder::class,
-                DemoContentSeeder::class,
+                DemoEcosystemSeeder::class,
             ]);
         }
     }

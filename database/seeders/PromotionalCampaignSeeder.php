@@ -17,7 +17,7 @@ class PromotionalCampaignSeeder extends Seeder
 {
     public function run(): void
     {
-        if (! app()->environment(['local', 'testing'])) {
+        if (! DemoEcosystemSeeder::isAuthorized()) {
             return;
         }
 

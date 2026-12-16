@@ -21,6 +21,10 @@ class CustomerSeeder extends Seeder
      */
     public function run(): void
     {
+        if (! DemoEcosystemSeeder::isAuthorized()) {
+            return;
+        }
+
         $customers = [
             [
                 'name' => 'Rahul Sharma',

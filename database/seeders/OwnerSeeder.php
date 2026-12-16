@@ -22,6 +22,10 @@ class OwnerSeeder extends Seeder
      */
     public function run(): void
     {
+        if (! DemoEcosystemSeeder::isAuthorized()) {
+            return;
+        }
+
         $hyderabad = City::query()->where('slug', 'hyderabad')->first();
         $vijayawada = City::query()->where('slug', 'vijayawada')->first();
         $guntur = City::query()->where('slug', 'guntur')->first();
