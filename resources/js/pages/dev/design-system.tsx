@@ -54,7 +54,6 @@ import { Switch } from '@/components/ui/switch';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Textarea } from '@/components/ui/textarea';
 import { home } from '@/routes';
-import { designSystem } from '@/routes/dev';
 
 type SampleShowcaseRow = {
     id: number;
@@ -208,7 +207,7 @@ export default function DesignSystemShowcase() {
                                 { title: 'Home', href: home() },
                                 {
                                     title: 'Design System',
-                                    href: designSystem(),
+                                    href: '/_dev/design-system',
                                 },
                             ]}
                             badges={

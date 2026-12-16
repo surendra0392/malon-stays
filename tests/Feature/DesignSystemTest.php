@@ -8,6 +8,7 @@ use App\Models\Admin;
 use App\Models\Owner;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\File;
 use Inertia\Testing\AssertableInertia as Assert;
 use Tests\TestCase;
 
@@ -51,6 +52,34 @@ class DesignSystemTest extends TestCase
 
         $this->get(route('dev.design-system'))
             ->assertNotFound();
+    }
+
+    public function test_frontend_sources_do_not_import_environment_conditional_wayfinder_modules(): void
+    {
+        $disallowedFragments = [
+            '@/routes/dev',
+            '@/actions/App/Http/Controllers/Dev',
+            '@/routes/boost',
+            '@/actions/Laravel/Boost',
+        ];
+
+        foreach (File::allFiles(resource_path('js')) as $file) {
+            $normalizedPath = str_replace('\\', '/', $file->getPathname());
+
+            if (preg_match('#/resources/js/(actions|routes|wayfinder)/#', $normalizedPath) === 1) {
+                continue;
+            }
+
+            $contents = File::get($file->getPathname());
+
+            foreach ($disallowedFragments as $fragment) {
+                $this->assertStringNotContainsString(
+                    $fragment,
+                    $contents,
+                    "Frontend file {$normalizedPath} must not import {$fragment} because it is omitted in APP_ENV=production builds.",
+                );
+            }
+        }
     }
 
     public function test_customer_appearance_settings_renders_with_authenticated_verified_user(): void
