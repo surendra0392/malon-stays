@@ -112,8 +112,8 @@ Inspect active scheduled tasks (`12` `malon:*` schedules) with `php artisan sche
 
 ## 5. Reverse Proxy, TLS & Narrow Webhook WAF Policy
 
-- Configure `TRUSTED_PROXIES` with exact reverse-proxy / Cloudflare IP ranges so Laravel resolves accurate client IPs for rate limiting and HTTPS URL generation.
-- Enforce HTTPS redirect, HSTS, TLS 1.2+, `SESSION_SECURE_COOKIE=true`, and `SESSION_ENCRYPT=true`.
+- Configure `TRUSTED_PROXIES` with exact reverse-proxy / Cloudflare IP ranges so Laravel resolves accurate client IPs for rate limiting and HTTPS URL generation (never leave `TRUSTED_PROXIES` empty behind a reverse proxy, otherwise shared proxy IPs trigger shared login rate-limit lockouts).
+- Enforce HTTPS redirect, HSTS, TLS 1.2+, `SESSION_SECURE_COOKIE=true` (requires HTTPS; browsers reject `Secure` cookies on plain `http://`), `SESSION_DOMAIN=null` (or the exact active hostname — a mismatched `SESSION_DOMAIN` drops session cookies and blocks login), and `SESSION_ENCRYPT=true`.
 - **WAF Exceptions (Strictly Scoped — Never Bypass `/api/*`):** If an edge WAF blocks signed provider JSON/HMAC callbacks, allowlist **only** these exact webhook routes:
   - `POST /webhooks/cashfree`
   - `POST /webhooks/whatsapp` (plus `GET /webhooks/whatsapp` during initial Meta verification)

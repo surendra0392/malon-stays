@@ -302,4 +302,32 @@ class AdminAuthenticationTest extends TestCase
             ->get('/admin/_test/finance-ops')
             ->assertForbidden();
     }
+
+    public function test_admin_can_authenticate_with_html_remember_checkbox_payload_and_rejects_invalid_strings(): void
+    {
+        $admin = Admin::factory()->withoutTwoFactor()->create();
+
+        $this->post(route('admin.login.store'), [
+            'email' => $admin->email,
+            'password' => 'password',
+            'remember' => 'on',
+        ])
+            ->assertRedirect(route('admin.two-factor.setup'));
+
+        $this->assertAuthenticatedAs($admin, 'admin');
+
+        $this->post(route('admin.logout'));
+        $this->assertGuest('admin');
+
+        $this->from(route('admin.login'))
+            ->post(route('admin.login.store'), [
+                'email' => $admin->email,
+                'password' => 'password',
+                'remember' => 'not-a-boolean',
+            ])
+            ->assertRedirect(route('admin.login'))
+            ->assertSessionHasErrors('remember');
+
+        $this->assertGuest('admin');
+    }
 }

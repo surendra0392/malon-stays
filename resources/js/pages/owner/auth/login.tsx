@@ -141,18 +141,31 @@ export default function OwnerLogin({
                                 />
                             </div>
 
-                            <div className="flex items-center gap-2.5 pt-0.5">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    aria-label="Keep me signed in on this device"
+                            <div className="grid gap-1.5 pt-0.5">
+                                <div className="flex items-center gap-2.5">
+                                    <Checkbox
+                                        id="remember"
+                                        name="remember"
+                                        value="1"
+                                        aria-label="Keep me signed in on this device"
+                                        aria-invalid={Boolean(errors.remember)}
+                                        aria-describedby={
+                                            errors.remember
+                                                ? 'remember-error'
+                                                : undefined
+                                        }
+                                    />
+                                    <Label
+                                        htmlFor="remember"
+                                        className="cursor-pointer font-body text-sm font-normal text-brand-ink-muted"
+                                    >
+                                        Keep me signed in on this device
+                                    </Label>
+                                </div>
+                                <InputError
+                                    id="remember-error"
+                                    message={errors.remember}
                                 />
-                                <Label
-                                    htmlFor="remember"
-                                    className="cursor-pointer font-body text-sm font-normal text-brand-ink-muted"
-                                >
-                                    Keep me signed in on this device
-                                </Label>
                             </div>
                         </div>
 

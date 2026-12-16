@@ -194,4 +194,32 @@ class OwnerAuthenticationTest extends TestCase
 
         Notification::assertSentTo($owner, VerifyEmailNotification::class);
     }
+
+    public function test_owner_can_authenticate_with_html_remember_checkbox_payload_and_rejects_invalid_strings(): void
+    {
+        $owner = Owner::factory()->active()->create();
+
+        $this->post(route('owner.login.store'), [
+            'email' => $owner->email,
+            'password' => 'password',
+            'remember' => 'on',
+        ])
+            ->assertRedirect(route('owner.dashboard'));
+
+        $this->assertAuthenticatedAs($owner, 'owner');
+
+        $this->post(route('owner.logout'));
+        $this->assertGuest('owner');
+
+        $this->from(route('owner.login'))
+            ->post(route('owner.login.store'), [
+                'email' => $owner->email,
+                'password' => 'password',
+                'remember' => 'not-a-boolean',
+            ])
+            ->assertRedirect(route('owner.login'))
+            ->assertSessionHasErrors('remember');
+
+        $this->assertGuest('owner');
+    }
 }

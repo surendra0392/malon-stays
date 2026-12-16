@@ -4,10 +4,13 @@ declare(strict_types=1);
 
 namespace App\Http\Requests\Admin\Auth;
 
+use App\Concerns\NormalizesRememberCheckbox;
 use Illuminate\Foundation\Http\FormRequest;
 
 class LoginRequest extends FormRequest
 {
+    use NormalizesRememberCheckbox;
+
     public function authorize(): bool
     {
         return true;

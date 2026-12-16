@@ -92,18 +92,31 @@ export default function AdminLogin({
                                 />
                             </div>
 
-                            <div className="flex items-center gap-2.5 pt-0.5">
-                                <Checkbox
-                                    id="remember"
-                                    name="remember"
-                                    aria-label="Remember administrator session"
+                            <div className="grid gap-1.5 pt-0.5">
+                                <div className="flex items-center gap-2.5">
+                                    <Checkbox
+                                        id="remember"
+                                        name="remember"
+                                        value="1"
+                                        aria-label="Remember administrator session"
+                                        aria-invalid={Boolean(errors.remember)}
+                                        aria-describedby={
+                                            errors.remember
+                                                ? 'remember-error'
+                                                : undefined
+                                        }
+                                    />
+                                    <Label
+                                        htmlFor="remember"
+                                        className="cursor-pointer font-body font-normal text-brand-ink-muted dark:text-muted-foreground"
+                                    >
+                                        Remember administrator session
+                                    </Label>
+                                </div>
+                                <InputError
+                                    id="remember-error"
+                                    message={errors.remember}
                                 />
-                                <Label
-                                    htmlFor="remember"
-                                    className="cursor-pointer font-body font-normal text-brand-ink-muted dark:text-muted-foreground"
-                                >
-                                    Remember administrator session
-                                </Label>
                             </div>
                         </div>
 
